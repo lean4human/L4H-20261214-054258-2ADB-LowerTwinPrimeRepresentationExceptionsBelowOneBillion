@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "739,907,1579,2851,3607,4153,6073,7789,10663,12637,18451,46807",
+      "id": "listed-values",
+      "lean_fragment": "def listedLowerTwinExceptions : List Nat :=\n  [739, 907, 1579, 2851, 3607, 4153, 6073, 7789, 10663, 12637, 18451, 46807]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Primes p congruent to 1 (mod 6) that cannot be written as k*(k+1) + q, where k is a positive integer and q is the smaller member of a twin prime pair.",
+      "id": "definition",
+      "lean_fragment": "def lowerTwinTriangularRepresentation (p : Nat) : Prop :=\n  ∃ k q : Nat, 1 ≤ k ∧ Nat.Prime q ∧ Nat.Prime (q + 2) ∧ p = k * (k + 1) + q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecturally complete: no further terms below 10^9.",
+      "id": "completeness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p : Nat, p < 1000000000 → (Nat.Prime p ∧ p % 6 = 1 ∧ ¬ lowerTwinTriangularRepresentation p) ↔\n    p ∈ listedLowerTwinExceptions",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0ed2618aff907eaa6e90c57a17044d8ce8d48f93",
+  "reading": {
+    "en": {
+      "contribution": "The exact cutoff keeps the finite claim independently checkable.",
+      "credit": "Serhat Güven supplied the list and the cutoff in revision eight of OEIS A401805.",
+      "motivation": "Certify the stated finite range of the exception list.",
+      "statement": "For each natural number $p<10^9$, the number $p$ is on the twelve-element list exactly when it is a prime congruent to $1$ modulo $6$ without a lower-member representation.",
+      "title": "Completeness of the lower twin prime exception list below one billion"
+    },
+    "zh": {
+      "contribution": "明确的搜索上界使有限结果可以独立核验。",
+      "credit": "Serhat Güven 在整数数列在线百科全书 A401805 第八版给出了清单及上界。",
+      "motivation": "核验原清单明确给出的有限范围。",
+      "statement": "对每个自然数 $p<10^9$，$p$ 属于十二项清单，当且仅当它是模 $6$ 余 $1$ 且没有较小成员表示的素数。",
+      "title": "十亿以下的较小孪生素数表示例外清单"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-054258-2ADB-LowerTwinPrimeRepresentationExceptionsBelowOneBillion",
+  "review_scope": {
+    "boundary_cases": "The upper bound is strict. The first and last listed entries both lie inside it. A representation still requires a positive index.",
+    "correspondence": {
+      "conclusion": "For each natural number $p<10^9$, the number $p$ is on the twelve-element list exactly when it is a prime congruent to $1$ modulo $6$ without a lower-member representation.",
+      "correspondence": "The target retains the strict cutoff from the original conjecture. The subsequent finite computation reproduced the twelve values without exhausting the unrestricted topic.",
+      "definitions": "The pair consists of a prime q and the prime q plus two. The positive integer k indexes twice a triangular number.",
+      "hypotheses": "A lower-member representation has positive $k$ and primes $q$ and $q+2$, with $p=k(k+1)+q$.",
+      "reviewer": "site-review-WAnILWTbWHLYUj7k8S2HlVBv7xQiCN_u-N7wNkj6vwk",
+      "scope": "Comments, conjecture below one billion, line 6",
+      "source_statement": "Conjecturally complete: no further terms below 10^9."
+    },
+    "dependencies": "Mathlib natural number primality and Lean lists.",
+    "domains": "Natural numbers with primality in Mathlib.",
+    "nonvacuity": "The prime 739 is below the cutoff and lies in the residue class. Direct examination of all admissible indices confirms that it has no lower-member representation.",
+    "preparer": "site-publication-0ed2618aff907eaa6e90c57a17044d8ce8d48f93",
+    "reviewer": "site-review-WAnILWTbWHLYUj7k8S2HlVBv7xQiCN_u-N7wNkj6vwk",
+    "source_sha256": "b953a62fd90a6a00db942052fab48a40adcc4fa121be36c869782eb687dbb293",
+    "target_digest": "d4207d57c275f97ce8c5d870e05dde096ebe8316905d2c698cf68b2c71941253"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Serhat Güven"
+    ],
+    "locator": "Comments, conjecture below one billion, line 6",
+    "path": "README.md",
+    "prior_credit": "Serhat Güven supplied the list and the cutoff in revision eight of OEIS A401805.",
+    "revision": "0ed2618aff907eaa6e90c57a17044d8ce8d48f93",
+    "sha256": "b953a62fd90a6a00db942052fab48a40adcc4fa121be36c869782eb687dbb293"
+  },
+  "source_digest": "b953a62fd90a6a00db942052fab48a40adcc4fa121be36c869782eb687dbb293",
+  "sources": {
+    "README.md": {
+      "sha256": "b953a62fd90a6a00db942052fab48a40adcc4fa121be36c869782eb687dbb293"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef lowerTwinTriangularRepresentation (p : Nat) : Prop :=\n  ∃ k q : Nat, 1 ≤ k ∧ Nat.Prime q ∧ Nat.Prime (q + 2) ∧ p = k * (k + 1) + q\n\ndef listedLowerTwinExceptions : List Nat :=\n  [739, 907, 1579, 2851, 3607, 4153, 6073, 7789, 10663, 12637, 18451, 46807]\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : Nat, p < 1000000000 → (Nat.Prime p ∧ p % 6 = 1 ∧ ¬ lowerTwinTriangularRepresentation p) ↔\n    p ∈ listedLowerTwinExceptions\n",
+    "state": "preparing",
+    "target_digest": "d4207d57c275f97ce8c5d870e05dde096ebe8316905d2c698cf68b2c71941253"
+  },
+  "target_id": "proposition"
+}
